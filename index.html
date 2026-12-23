@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="format-detection" content="telephone=no" />
-  <title>Block Streets — Clothing &amp; Apparel</title>
+  <title>Block Streets – Clothing & Apparel</title>
   <style>
     :root {
       --bg: #f7f4ee;
@@ -15,201 +15,715 @@
       --border: #e4dfd5;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
+      padding-bottom: 40px;
     }
 
-    .wrap {
+    a { color: inherit; text-decoration: none; }
+
+    .container {
       max-width: 960px;
       margin: 0 auto;
-      padding: 24px 20px 64px;
+      padding: 0 16px;
     }
 
+    /* Header */
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 244, 238, 0.94);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      gap: 12px;
-      flex-wrap: wrap;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 10px;
     }
 
     .brand {
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 1.1rem;
+      font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent);
     }
 
-    .tag {
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .hero {
-      padding: 48px 0 36px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero h1 {
-      font-size: clamp(32px, 6vw, 54px);
-      line-height: 1.06;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
-      color: var(--ink);
-    }
-
-    .hero p {
-      max-width: 560px;
-      color: var(--muted);
-      font-size: 16px;
-      margin-bottom: 24px;
-    }
-
-    .actions {
+    .nav-actions {
       display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
       align-items: center;
+      gap: 8px;
     }
 
-    .btn {
-      display: inline-block;
-      padding: 12px 20px;
-      background: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 14px;
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
       font-weight: 600;
-      border-radius: 6px;
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--ink);
       border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
     }
 
+    .nav-btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Auto-sliding Banner */
+    .slider-wrap {
+      margin: 18px 0 28px;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #e9e4da;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: #fff;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .slide-1 { background: linear-gradient(135deg, #1f3a3d, #355c60); }
+    .slide-2 { background: linear-gradient(135deg, #2b2b2b, #4a4a4a); }
+    .slide-3 { background: linear-gradient(135deg, #4b3f35, #756556); }
+
+    .slide-content h2 { font-size: 1.4rem; margin-bottom: 6px; }
+    .slide-content p { font-size: 0.9rem; opacity: 0.9; }
+
+    .dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.45);
+      border: none;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: #fff;
+      width: 18px;
+      border-radius: 999px;
+    }
+
+    /* Section Title */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+    }
+
+    .section-head h3 { font-size: 1.15rem; font-weight: 700; }
+    .section-head span { font-size: 0.82rem; color: var(--muted); }
+
+    /* Product Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 16px;
-      margin-top: 32px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
-    .card h2 {
-      font-size: 17px;
-      margin-bottom: 6px;
-    }
-
-    .card p {
-      font-size: 14px;
+    .img-box {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #ede9e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: var(--muted);
-      margin-bottom: 12px;
+      font-size: 0.82rem;
+      overflow: hidden;
     }
 
-    .price {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--accent);
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .card-desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; flex: 1; }
+    .card-price { font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: 10px; }
+
+    .add-btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Footer */
     footer {
-      margin-top: 48px;
-      padding-top: 20px;
+      margin-top: 44px;
+      padding-top: 22px;
       border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .tagline { font-size: 0.92rem; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+    .owner-note { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
+    .copyright { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+
+    .footer-call {
+      display: inline-block;
+      padding: 9px 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Bag Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+
+    .overlay.open { display: flex; }
+
+    .drawer {
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .drawer-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      color: var(--muted);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      z-index: 2;
     }
 
-    .call-link,
-    .call-link:visited,
-    .call-link:hover,
-    .call-link:active {
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      padding: 6px 12px;
+    .close-btn {
+      border: none;
+      background: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .bag-items { padding: 10px 0; }
+
+    .bag-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
       border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--surface);
+      background: var(--bg);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-section {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-section h4 {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    .field {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #faf9f6;
+      color: var(--ink);
+    }
+
+    /* Payment Mode Tabs */
+    .pay-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pay-tab {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .pay-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .pay-box {
+      display: none;
+      background: #f7f4ee;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .pay-box.active { display: block; }
+
+    .upi-id-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 8px 0;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .copy-btn {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .trust-note {
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .qr-img {
+      width: 210px;
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin: 8px auto;
+      display: block;
+      background: #fff;
+      padding: 6px;
+    }
+
+    .wa-order-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .slide { height: 320px; }
+      .slide-content h2 { font-size: 2rem; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
       <div class="brand">Block Streets</div>
-      <div class="tag">New Drop &bull; Everyday Fits</div>
-    </header>
-
-    <section class="hero">
-      <h1>Clean cuts for daily rotation.</h1>
-      <p>
-        Relaxed silhouettes, breathable fabrics, and easy staples built for everyday movement.
-      </p>
-      <div class="actions">
-        <a
-          class="btn"
-          href="https://wa.me/918789464557?text=Hi%20Block%20Streets%2C%20I%20want%20to%20order."
-          target="_blank"
-          rel="noopener"
-        >
-          Order on WhatsApp
-        </a>
-        <a class="btn btn-ghost" href="#drops">Explore Fits</a>
+      <div class="nav-actions">
+        <a href="tel:+918789464557" class="nav-btn">Call</a>
+        <button class="nav-btn primary" onclick="openBag()">Bag (<span id="bagCount">0</span>)</button>
       </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Auto Sliding Banner -->
+    <section class="slider-wrap">
+      <div class="slides" id="slides">
+        <div class="slide slide-1">
+          <div class="slide-content">
+            <h2>New Drop • Everyday Fits</h2>
+            <p>Banner Image 1 (baad mein apni photo lagayein)</p>
+          </div>
+        </div>
+        <div class="slide slide-2">
+          <div class="slide-content">
+            <h2>Heavyweight Oversized Tees</h2>
+            <p>Banner Image 2 (baad mein apni photo lagayein)</p>
+          </div>
+        </div>
+        <div class="slide slide-3">
+          <div class="slide-content">
+            <h2>Street Comfort. Clean Cuts.</h2>
+            <p>Banner Image 3 (baad mein apni photo lagayein)</p>
+          </div>
+        </div>
+      </div>
+      <div class="dots" id="dots"></div>
     </section>
 
-    <section id="drops" class="grid">
+    <!-- Products -->
+    <div class="section-head">
+      <h3>Latest Collection</h3>
+      <span>Tap to add to bag</span>
+    </div>
+
+    <section class="grid">
       <article class="card">
-        <h2>Heavyweight Tee</h2>
-        <p>Boxy fit with structured collar for all-day comfort.</p>
-        <div class="price">&#8377;799</div>
+        <div class="img-box">T-Shirt Photo Here</div>
+        <div class="card-body">
+          <div class="card-title">Heavyweight Tee</div>
+          <div class="card-desc">Boxy fit with structured collar for all-day comfort.</div>
+          <div class="card-price">₹799</div>
+          <button class="add-btn" onclick="addToBag('Heavyweight Tee', 799)">Add to Bag</button>
+        </div>
       </article>
+
       <article class="card">
-        <h2>Street Hoodie</h2>
-        <p>Soft brushed fleece designed for cool evenings and travel.</p>
-        <div class="price">&#8377;1,499</div>
+        <div class="img-box">T-Shirt Photo Here</div>
+        <div class="card-body">
+          <div class="card-title">Graphic Oversized Tee</div>
+          <div class="card-desc">Soft combed cotton with minimal back print.</div>
+          <div class="card-price">₹899</div>
+          <button class="add-btn" onclick="addToBag('Graphic Oversized Tee', 899)">Add to Bag</button>
+        </div>
       </article>
+
       <article class="card">
-        <h2>Relaxed Overshirt</h2>
-        <p>Versatile layering piece that pairs easily with tees or cargos.</p>
-        <div class="price">&#8377;1,299</div>
+        <div class="img-box">Hoodie Photo Here</div>
+        <div class="card-body">
+          <div class="card-title">Street Hoodie</div>
+          <div class="card-desc">Soft brushed fleece designed for cool evenings.</div>
+          <div class="card-price">₹1,499</div>
+          <button class="add-btn" onclick="addToBag('Street Hoodie', 1499)">Add to Bag</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="img-box">Overshirt Photo Here</div>
+        <div class="card-body">
+          <div class="card-title">Relaxed Overshirt</div>
+          <div class="card-desc">Clean button-down layer for daily rotation.</div>
+          <div class="card-price">₹1,199</div>
+          <button class="add-btn" onclick="addToBag('Relaxed Overshirt', 1199)">Add to Bag</button>
+        </div>
       </article>
     </section>
 
+    <!-- Footer -->
     <footer>
-      <div>&copy; 2026 Block Streets</div>
-      <a class="call-link" href="tel:+918789464557">Call Now</a>
+      <div class="tagline">Wear your street. Everyday comfort by Block Streets.</div>
+      <div class="owner-note">Owned &amp; Operated by <strong style="color:#161616;">Sangeet</strong></div>
+      <div class="copyright">© 2026 Block Streets. All rights reserved.</div>
+      <a href="tel:+918789464557" class="footer-call">Call Now</a>
     </footer>
+  </main>
+
+  <!-- Bag + Address + Payment Drawer -->
+  <div class="overlay" id="bagOverlay" onclick="if(event.target===this) closeBag()">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3>Your Bag &amp; Checkout</h3>
+        <button class="close-btn" onclick="closeBag()">&times;</button>
+      </div>
+
+      <div class="bag-items" id="bagItems"></div>
+
+      <div class="total-row">
+        <span>Total Payable</span>
+        <span id="bagTotal">₹0</span>
+      </div>
+
+      <div id="checkoutSection">
+        <!-- Delivery Address -->
+        <div class="form-section">
+          <h4>1. Delivery Address</h4>
+          <input type="text" id="custName" class="field" placeholder="Full Name" />
+          <input type="tel" id="custPhone" class="field" placeholder="Mobile Number" />
+          <textarea id="custAddr" class="field" rows="3" placeholder="Full Address, Landmark, City, Pincode"></textarea>
+        </div>
+
+        <!-- Payment Mode -->
+        <div class="form-section" style="border-bottom:none;">
+          <h4>2. Payment Mode</h4>
+          <div class="pay-tabs">
+            <button type="button" class="pay-tab active" id="tabUpiId" onclick="selectPay('UPI ID')">UPI ID</button>
+            <button type="button" class="pay-tab" id="tabQr" onclick="selectPay('UPI Scanner')">UPI Scanner</button>
+          </div>
+
+          <!-- UPI ID Box -->
+          <div class="pay-box active" id="boxUpiId">
+            <p style="font-size:0.84rem;color:#626262;">Pay exact total amount to this UPI ID:</p>
+            <div class="upi-id-row">
+              <span id="upiIdText">princesangeet@ybl</span>
+              <button type="button" class="copy-btn" onclick="copyUpi(this)">Copy</button>
+            </div>
+            <p class="trust-note">Payee Name: Sangeet (Block Streets Founder)</p>
+            <p style="font-size:0.75rem;color:#626262;margin-top:4px;">PhonePe / GPay / Paytm se payment karke neeche confirm karein.</p>
+          </div>
+
+          <!-- UPI Scanner Box -->
+          <div class="pay-box" id="boxQr">
+            <p style="font-size:0.84rem;color:#626262;">Is QR code ko scan karke pay karein:</p>
+            <img src="qr.png" alt="Block Streets UPI QR Scanner" class="qr-img" />
+            <p class="trust-note">Payee Name: Sangeet (Block Streets Founder)</p>
+            <p style="font-size:0.75rem;color:#626262;margin-top:4px;">Payment ke baad neeche confirm button dabayein.</p>
+          </div>
+
+          <input type="text" id="utrRef" class="field" placeholder="Payment UTR / Ref No. (Optional)" />
+
+          <button type="button" class="wa-order-btn" onclick="sendOrderToWhatsApp()">
+            I Have Paid – Confirm on WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <script>
+    // Auto-sliding banner
+    const slidesEl = document.getElementById('slides');
+    const dotsEl = document.getElementById('dots');
+    const totalSlides = slidesEl.children.length;
+    let currentSlide = 0;
+
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => goToSlide(i);
+      dotsEl.appendChild(dot);
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      slidesEl.style.transform = `translateX(-${index * 100}%)`;
+      [...dotsEl.children].forEach((d, i) => d.classList.toggle('active', i === index));
+    }
+
+    setInterval(() => goToSlide((currentSlide + 1) % totalSlides), 3500);
+
+    // Bag & Checkout logic
+    const bag = {};
+    let selectedPayment = 'UPI ID';
+
+    function addToBag(name, price) {
+      if (bag[name]) bag[name].qty += 1;
+      else bag[name] = { price, qty: 1 };
+      renderBag();
+      openBag();
+    }
+
+    function changeQty(name, delta) {
+      bag[name].qty += delta;
+      if (bag[name].qty <= 0) delete bag[name];
+      renderBag();
+    }
+
+    function renderBag() {
+      const container = document.getElementById('bagItems');
+      const countEl = document.getElementById('bagCount');
+      const totalEl = document.getElementById('bagTotal');
+      const checkout = document.getElementById('checkoutSection');
+
+      const entries = Object.entries(bag);
+      if (entries.length === 0) {
+        container.innerHTML = '<p style="color:#626262;font-size:0.9rem;padding:8px 0;">Your bag is empty.</p>';
+        countEl.textContent = '0';
+        totalEl.textContent = '₹0';
+        checkout.style.display = 'none';
+        return;
+      }
+
+      checkout.style.display = 'block';
+      let total = 0;
+      let count = 0;
+
+      container.innerHTML = entries.map(([name, item]) => {
+        const sub = item.price * item.qty;
+        total += sub;
+        count += item.qty;
+        return `
+          <div class="bag-item">
+            <div>
+              <strong>${name}</strong><br/>
+              <span style="color:#626262;">₹${item.price} each</span>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="changeQty('${name}', -1)">-</button>
+              <span>${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="changeQty('${name}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      countEl.textContent = count;
+      totalEl.textContent = `₹${total.toLocaleString('en-IN')}`;
+    }
+
+    function selectPay(mode) {
+      selectedPayment = mode;
+      document.getElementById('tabUpiId').classList.toggle('active', mode === 'UPI ID');
+      document.getElementById('tabQr').classList.toggle('active', mode === 'UPI Scanner');
+      document.getElementById('boxUpiId').classList.toggle('active', mode === 'UPI ID');
+      document.getElementById('boxQr').classList.toggle('active', mode === 'UPI Scanner');
+    }
+
+    function copyUpi(btn) {
+      const text = document.getElementById('upiIdText').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 1500);
+      });
+    }
+
+    function sendOrderToWhatsApp() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const addr = document.getElementById('custAddr').value.trim();
+      const utr = document.getElementById('utrRef').value.trim();
+
+      if (!name || !phone || !addr) {
+        alert('Please fill your Name, Mobile Number, and Delivery Address first.');
+        return;
+      }
+
+      let total = 0;
+      let lines = ['*New Order – Block Streets*', ''];
+      lines.push('*Items:*');
+      Object.entries(bag).forEach(([itemName, item]) => {
+        const sub = item.price * item.qty;
+        total += sub;
+        lines.push(`- ${itemName} x${item.qty} (₹${sub})`);
+      });
+
+      lines.push('');
+      lines.push(`*Total:* ₹${total.toLocaleString('en-IN')}`);
+      lines.push(`*Payment Mode:* ${selectedPayment}${selectedPayment === 'UPI ID' ? ' (princesangeet@ybl)' : ''}`);
+      if (utr) lines.push(`*UTR/Ref No:* ${utr}`);
+      lines.push('');
+      lines.push('*Delivery Details:*');
+      lines.push(`Name: ${name}`);
+      lines.push(`Phone: ${phone}`);
+      lines.push(`Address: ${addr}`);
+
+      const waUrl = `https://wa.me/918789464557?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(waUrl, '_blank');
+    }
+
+    function openBag() { document.getElementById('bagOverlay').classList.add('open'); }
+    function closeBag() { document.getElementById('bagOverlay').classList.remove('open'); }
+
+    renderBag();
+  </script>
 </body>
 </html>
