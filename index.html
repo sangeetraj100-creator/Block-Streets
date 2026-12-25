@@ -101,20 +101,29 @@
 
     .slide {
       min-width: 100%;
-      height: 220px;
+      height: 240px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 20px;
+      padding: 0;
       color: #fff;
       background-size: cover;
       background-position: center;
+      position: relative;
     }
 
-    .slide-1 { background: linear-gradient(135deg, #1f3a3d, #355c60); }
-    .slide-2 { background: linear-gradient(135deg, #2b2b2b, #4a4a4a); }
-    .slide-3 { background: linear-gradient(135deg, #4b3f35, #756556); }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-3 {
+      background: linear-gradient(135deg, #4b3f35, #756556);
+      padding: 20px;
+    }
 
     .slide-content h2 { font-size: 1.4rem; margin-bottom: 6px; }
     .slide-content p { font-size: 0.9rem; opacity: 0.9; }
@@ -126,13 +135,14 @@
       transform: translateX(-50%);
       display: flex;
       gap: 6px;
+      z-index: 2;
     }
 
     .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.55);
       border: none;
       cursor: pointer;
     }
@@ -168,7 +178,11 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s ease;
     }
+
+    .card:hover { transform: translateY(-2px); }
 
     .img-box {
       width: 100%;
@@ -231,6 +245,198 @@
       background: var(--accent);
       color: #fff;
       font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #161616;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Product Detail Modal (5-angle slider) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.92);
+      font-size: 1.3rem;
+      cursor: pointer;
+      z-index: 5;
+      color: var(--ink);
+    }
+
+    .p-slider {
+      position: relative;
+      overflow: hidden;
+      background: #ede9e0;
+    }
+
+    .p-slides {
+      display: flex;
+      transition: transform 0.35s ease;
+    }
+
+    .p-slide {
+      min-width: 100%;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: #ede9e0;
+    }
+
+    .p-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .p-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.88);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .p-arrow.prev { left: 10px; }
+    .p-arrow.next { right: 10px; }
+
+    .p-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+    }
+
+    .p-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0,0,0,0.28);
+      cursor: pointer;
+    }
+
+    .p-dot.active {
+      background: var(--accent);
+      width: 16px;
+      border-radius: 999px;
+    }
+
+    .modal-body { padding: 16px; }
+    .modal-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
+    .modal-desc { font-size: 0.86rem; color: var(--muted); margin-bottom: 10px; }
+    .modal-price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px; }
+    .modal-price { font-size: 1.25rem; font-weight: 800; color: var(--accent); }
+    .modal-old-price { font-size: 0.9rem; color: var(--muted); text-decoration: line-through; }
+
+    .size-label { font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+    .sizes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .size-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .size-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .promo-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .promo-row input {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      background: #faf9f6;
+      text-transform: uppercase;
+    }
+    .promo-btn {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .promo-msg {
+      font-size: 0.78rem;
+      margin-bottom: 14px;
+      min-height: 16px;
+      color: var(--accent);
       font-weight: 600;
     }
 
@@ -307,6 +513,19 @@
       font-size: 1.05rem;
       padding: 12px 0;
       border-bottom: 1px solid var(--border);
+    }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
     }
 
     .form-section {
@@ -427,7 +646,7 @@
     }
 
     @media (min-width: 640px) {
-      .slide { height: 320px; }
+      .slide { height: 340px; }
       .slide-content h2 { font-size: 2rem; }
     }
   </style>
@@ -449,17 +668,11 @@
     <!-- Auto Sliding Banner -->
     <section class="slider-wrap">
       <div class="slides" id="slides">
-        <div class="slide slide-1">
-          <div class="slide-content">
-            <h2>New Drop • Everyday Fits</h2>
-            <p>Banner Image 1 (baad mein apni photo lagayein)</p>
-          </div>
+        <div class="slide">
+          <img src="./B643154D-A375-47DE-8035-D361BBD101E7.png" alt="Block Streets Ad Banner 1" />
         </div>
-        <div class="slide slide-2">
-          <div class="slide-content">
-            <h2>Heavyweight Oversized Tees</h2>
-            <p>Banner Image 2 (baad mein apni photo lagayein)</p>
-          </div>
+        <div class="slide">
+          <img src="./FA840C20-140F-4B64-80DD-16ACFF671C20.png" alt="Block Streets Ad Banner 2" />
         </div>
         <div class="slide slide-3">
           <div class="slide-content">
@@ -474,50 +687,10 @@
     <!-- Products -->
     <div class="section-head">
       <h3>Latest Collection</h3>
-      <span>Tap to add to bag</span>
+      <span>Tap card for details</span>
     </div>
 
-    <section class="grid">
-      <article class="card">
-        <div class="img-box">T-Shirt Photo Here</div>
-        <div class="card-body">
-          <div class="card-title">Heavyweight Tee</div>
-          <div class="card-desc">Boxy fit with structured collar for all-day comfort.</div>
-          <div class="card-price">₹799</div>
-          <button class="add-btn" onclick="addToBag('Heavyweight Tee', 799)">Add to Bag</button>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="img-box">T-Shirt Photo Here</div>
-        <div class="card-body">
-          <div class="card-title">Graphic Oversized Tee</div>
-          <div class="card-desc">Soft combed cotton with minimal back print.</div>
-          <div class="card-price">₹899</div>
-          <button class="add-btn" onclick="addToBag('Graphic Oversized Tee', 899)">Add to Bag</button>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="img-box">Hoodie Photo Here</div>
-        <div class="card-body">
-          <div class="card-title">Street Hoodie</div>
-          <div class="card-desc">Soft brushed fleece designed for cool evenings.</div>
-          <div class="card-price">₹1,499</div>
-          <button class="add-btn" onclick="addToBag('Street Hoodie', 1499)">Add to Bag</button>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="img-box">Overshirt Photo Here</div>
-        <div class="card-body">
-          <div class="card-title">Relaxed Overshirt</div>
-          <div class="card-desc">Clean button-down layer for daily rotation.</div>
-          <div class="card-price">₹1,199</div>
-          <button class="add-btn" onclick="addToBag('Relaxed Overshirt', 1199)">Add to Bag</button>
-        </div>
-      </article>
-    </section>
+    <section class="grid" id="productGrid"></section>
 
     <!-- Footer -->
     <footer>
@@ -528,22 +701,73 @@
     </footer>
   </main>
 
-  <!-- Bag + Address + Payment Drawer -->
+  <!-- Product Detail Modal (5-angle slider + size + promo) -->
+  <div class="modal-overlay" id="productModal" onclick="if(event.target===this) closeProductModal()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeProductModal()">&times;</button>
+
+      <div class="p-slider">
+        <div class="p-slides" id="pSlides"></div>
+        <button type="button" class="p-arrow prev" onclick="moveProductSlide(-1)">&#8249;</button>
+        <button type="button" class="p-arrow next" onclick="moveProductSlide(1)">&#8250;</button>
+        <div class="p-dots" id="pDots"></div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-title" id="mTitle"></div>
+        <div class="modal-desc" id="mDesc"></div>
+
+        <div class="modal-price-row">
+          <span class="modal-price" id="mPrice"></span>
+          <span class="modal-old-price" id="mOldPrice" style="display:none;"></span>
+        </div>
+
+        <div class="size-label">Select Size</div>
+        <div class="sizes" id="mSizes"></div>
+
+        <div class="size-label">Promo Code</div>
+        <div class="promo-row">
+          <input type="text" id="promoInput" placeholder="e.g. BLOCK10" />
+          <button type="button" class="promo-btn" onclick="applyPromo()">Apply</button>
+        </div>
+        <div class="promo-msg" id="promoMsg"></div>
+
+        <button type="button" class="add-btn" onclick="addFromModal()">Add to Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bag + 2-Step Checkout Drawer -->
   <div class="overlay" id="bagOverlay" onclick="if(event.target===this) closeBag()">
     <div class="drawer">
       <div class="drawer-head">
-        <h3>Your Bag &amp; Checkout</h3>
+        <h3 id="drawerTitle">Your Bag</h3>
         <button class="close-btn" onclick="closeBag()">&times;</button>
       </div>
 
-      <div class="bag-items" id="bagItems"></div>
-
-      <div class="total-row">
-        <span>Total Payable</span>
-        <span id="bagTotal">₹0</span>
+      <!-- Step 1: Bag Review -->
+      <div id="bagStep1">
+        <div class="bag-items" id="bagItems"></div>
+        <div class="total-row">
+          <span>Total Payable</span>
+          <span id="bagTotal">₹0</span>
+        </div>
+        <button type="button" class="wa-order-btn" id="proceedCheckoutBtn" onclick="showCheckoutStep()">
+          Proceed to Checkout
+        </button>
       </div>
 
-      <div id="checkoutSection">
+      <!-- Step 2: Address + Payment (only on final step) -->
+      <div id="bagStep2" style="display:none;">
+        <div style="padding-top:12px;">
+          <button type="button" class="secondary-btn" onclick="showBagStep()">&larr; Back to Bag Review</button>
+        </div>
+
+        <div class="total-row" style="padding-top:4px;">
+          <span>Total Payable</span>
+          <span id="checkoutTotal">₹0</span>
+        </div>
+
         <!-- Delivery Address -->
         <div class="form-section">
           <h4>1. Delivery Address</h4>
@@ -560,7 +784,6 @@
             <button type="button" class="pay-tab" id="tabQr" onclick="selectPay('UPI Scanner')">UPI Scanner</button>
           </div>
 
-          <!-- UPI ID Box -->
           <div class="pay-box active" id="boxUpiId">
             <p style="font-size:0.84rem;color:#626262;">Pay exact total amount to this UPI ID:</p>
             <div class="upi-id-row">
@@ -571,7 +794,6 @@
             <p style="font-size:0.75rem;color:#626262;margin-top:4px;">PhonePe / GPay / Paytm se payment karke neeche confirm karein.</p>
           </div>
 
-          <!-- UPI Scanner Box -->
           <div class="pay-box" id="boxQr">
             <p style="font-size:0.84rem;color:#626262;">Is QR code ko scan karke pay karein:</p>
             <img src="qr.png" alt="Block Streets UPI QR Scanner" class="qr-img" />
@@ -589,8 +811,94 @@
     </div>
   </div>
 
+  <div class="toast" id="toast">Added to bag</div>
+
   <script>
-    // Auto-sliding banner
+    // Product Catalog (har product mein 5 angle photos ke slot hain)
+    const PRODUCTS = [
+      {
+        id: 'heavyweight-tee',
+        name: 'Heavyweight Tee',
+        desc: 'Boxy fit with structured collar for all-day comfort.',
+        price: 799,
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        coverText: 'T-Shirt Photo Here',
+        images: [
+          { src: '', label: 'Angle 1 • Front View' },
+          { src: '', label: 'Angle 2 • Back View' },
+          { src: '', label: 'Angle 3 • Left Side' },
+          { src: '', label: 'Angle 4 • Close-up Print' },
+          { src: '', label: 'Angle 5 • Fit Detail' }
+        ]
+      },
+      {
+        id: 'graphic-oversized-tee',
+        name: 'Graphic Oversized Tee',
+        desc: 'Soft combed cotton with minimal back print.',
+        price: 899,
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        coverText: 'T-Shirt Photo Here',
+        images: [
+          { src: '', label: 'Angle 1 • Front View' },
+          { src: '', label: 'Angle 2 • Back View' },
+          { src: '', label: 'Angle 3 • Left Side' },
+          { src: '', label: 'Angle 4 • Close-up Print' },
+          { src: '', label: 'Angle 5 • Fit Detail' }
+        ]
+      },
+      {
+        id: 'street-hoodie',
+        name: 'Street Hoodie',
+        desc: 'Soft brushed fleece designed for cool evenings.',
+        price: 1499,
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        coverText: 'Hoodie Photo Here',
+        images: [
+          { src: '', label: 'Angle 1 • Front View' },
+          { src: '', label: 'Angle 2 • Back View' },
+          { src: '', label: 'Angle 3 • Hood & Collar' },
+          { src: '', label: 'Angle 4 • Fabric Close-up' },
+          { src: '', label: 'Angle 5 • Fit Detail' }
+        ]
+      },
+      {
+        id: 'relaxed-overshirt',
+        name: 'Relaxed Overshirt',
+        desc: 'Clean button-down layer for daily rotation.',
+        price: 1199,
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        coverText: 'Overshirt Photo Here',
+        images: [
+          { src: '', label: 'Angle 1 • Front View' },
+          { src: '', label: 'Angle 2 • Back View' },
+          { src: '', label: 'Angle 3 • Pocket Detail' },
+          { src: '', label: 'Angle 4 • Sleeve & Cuff' },
+          { src: '', label: 'Angle 5 • Open Layer Fit' }
+        ]
+      }
+    ];
+
+    // Promo codes (apne hisaab se edit/add kar sakte ho)
+    const PROMO_CODES = {
+      BLOCK10: 0.10,   // 10% off
+      STREETS15: 0.15  // 15% off
+    };
+
+    // Render Product Grid
+    const gridEl = document.getElementById('productGrid');
+    gridEl.innerHTML = PRODUCTS.map((p, idx) => `
+      <article class="card" onclick="openProductModal(${idx})">
+        <div class="img-box">${p.images[0].src ? `<img src="${p.images[0].src}" alt="${p.name}" />` : p.coverText}</div>
+        <div class="card-body">
+          <div class="card-title">${p.name}</div>
+          <div class="card-desc">${p.desc}</div>
+          <div class="card-price">₹${p.price.toLocaleString('en-IN')}</div>
+          <button type="button" class="add-btn" onclick="event.stopPropagation(); addToBag('${p.name}', ${p.price}, 'M', '')">Add to Bag</button>
+        </div>
+      </article>
+    `).join('');
+
+    // Auto-sliding Hero Banner
     const slidesEl = document.getElementById('slides');
     const dotsEl = document.getElementById('dots');
     const totalSlides = slidesEl.children.length;
@@ -611,20 +919,143 @@
 
     setInterval(() => goToSlide((currentSlide + 1) % totalSlides), 3500);
 
-    // Bag & Checkout logic
+    // Product Detail Modal logic
+    let activeProduct = null;
+    let selectedSize = 'M';
+    let appliedPromo = '';
+    let pSlideIndex = 0;
+
+    function openProductModal(index) {
+      activeProduct = PRODUCTS[index];
+      selectedSize = activeProduct.sizes.includes('M') ? 'M' : activeProduct.sizes[0];
+      appliedPromo = '';
+      pSlideIndex = 0;
+
+      document.getElementById('mTitle').textContent = activeProduct.name;
+      document.getElementById('mDesc').textContent = activeProduct.desc;
+      document.getElementById('promoInput').value = '';
+      document.getElementById('promoMsg').textContent = '';
+
+      // Build 5-angle slider
+      const pSlidesEl = document.getElementById('pSlides');
+      const pDotsEl = document.getElementById('pDots');
+      pSlidesEl.innerHTML = activeProduct.images.map(img => `
+        <div class="p-slide">
+          ${img.src ? `<img src="${img.src}" alt="${activeProduct.name} - ${img.label}" />` : img.label}
+        </div>
+      `).join('');
+
+      pDotsEl.innerHTML = activeProduct.images.map((_, i) => `
+        <button type="button" class="p-dot ${i === 0 ? 'active' : ''}" onclick="goProductSlide(${i})"></button>
+      `).join('');
+      goProductSlide(0);
+
+      // Build sizes
+      const sizesEl = document.getElementById('mSizes');
+      sizesEl.innerHTML = activeProduct.sizes.map(s => `
+        <button type="button" class="size-btn ${s === selectedSize ? 'active' : ''}" onclick="selectSize('${s}', this)">${s}</button>
+      `).join('');
+
+      updateModalPrice();
+      document.getElementById('productModal').classList.add('open');
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.remove('open');
+    }
+
+    function goProductSlide(i) {
+      if (!activeProduct) return;
+      pSlideIndex = i;
+      document.getElementById('pSlides').style.transform = `translateX(-${i * 100}%)`;
+      [...document.getElementById('pDots').children].forEach((d, idx) => d.classList.toggle('active', idx === i));
+    }
+
+    function moveProductSlide(delta) {
+      if (!activeProduct) return;
+      const len = activeProduct.images.length;
+      goProductSlide((pSlideIndex + delta + len) % len);
+    }
+
+    function selectSize(size, btn) {
+      selectedSize = size;
+      document.querySelectorAll('#mSizes .size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function applyPromo() {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      const msgEl = document.getElementById('promoMsg');
+      if (!code) {
+        appliedPromo = '';
+        msgEl.textContent = '';
+        updateModalPrice();
+        return;
+      }
+      if (PROMO_CODES[code]) {
+        appliedPromo = code;
+        msgEl.style.color = '#1f3a3d';
+        msgEl.textContent = `${code} applied! ${Math.round(PROMO_CODES[code] * 100)}% off.`;
+      } else {
+        appliedPromo = '';
+        msgEl.style.color = '#b00020';
+        msgEl.textContent = 'Invalid promo code. Try BLOCK10 or STREETS15.';
+      }
+      updateModalPrice();
+    }
+
+    function getDiscountedPrice(basePrice, code) {
+      if (code && PROMO_CODES[code]) {
+        return Math.round(basePrice * (1 - PROMO_CODES[code]));
+      }
+      return basePrice;
+    }
+
+    function updateModalPrice() {
+      if (!activeProduct) return;
+      const finalPrice = getDiscountedPrice(activeProduct.price, appliedPromo);
+      document.getElementById('mPrice').textContent = `₹${finalPrice.toLocaleString('en-IN')}`;
+      const oldEl = document.getElementById('mOldPrice');
+      if (finalPrice < activeProduct.price) {
+        oldEl.textContent = `₹${activeProduct.price.toLocaleString('en-IN')}`;
+        oldEl.style.display = 'inline';
+      } else {
+        oldEl.style.display = 'none';
+      }
+    }
+
+    function addFromModal() {
+      if (!activeProduct) return;
+      const finalPrice = getDiscountedPrice(activeProduct.price, appliedPromo);
+      addToBag(activeProduct.name, finalPrice, selectedSize, appliedPromo);
+      closeProductModal();
+    }
+
+    // Toast
+    let toastTimer;
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      el.textContent = text;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    // Bag & 2-Step Checkout logic
     const bag = {};
     let selectedPayment = 'UPI ID';
 
-    function addToBag(name, price) {
-      if (bag[name]) bag[name].qty += 1;
-      else bag[name] = { price, qty: 1 };
+    function addToBag(name, price, size, promo) {
+      const key = `${name}__${size}__${promo || ''}`;
+      if (bag[key]) bag[key].qty += 1;
+      else bag[key] = { name, price, size, promo: promo || '', qty: 1 };
       renderBag();
-      openBag();
+      showToast(`${name} (${size}) added to bag`);
     }
 
-    function changeQty(name, delta) {
-      bag[name].qty += delta;
-      if (bag[name].qty <= 0) delete bag[name];
+    function changeQty(key, delta) {
+      bag[key].qty += delta;
+      if (bag[key].qty <= 0) delete bag[key];
       renderBag();
     }
 
@@ -632,42 +1063,60 @@
       const container = document.getElementById('bagItems');
       const countEl = document.getElementById('bagCount');
       const totalEl = document.getElementById('bagTotal');
-      const checkout = document.getElementById('checkoutSection');
+      const checkoutTotalEl = document.getElementById('checkoutTotal');
+      const proceedBtn = document.getElementById('proceedCheckoutBtn');
 
       const entries = Object.entries(bag);
       if (entries.length === 0) {
         container.innerHTML = '<p style="color:#626262;font-size:0.9rem;padding:8px 0;">Your bag is empty.</p>';
         countEl.textContent = '0';
         totalEl.textContent = '₹0';
-        checkout.style.display = 'none';
+        checkoutTotalEl.textContent = '₹0';
+        proceedBtn.style.display = 'none';
+        showBagStep();
         return;
       }
 
-      checkout.style.display = 'block';
+      proceedBtn.style.display = 'block';
       let total = 0;
       let count = 0;
 
-      container.innerHTML = entries.map(([name, item]) => {
+      container.innerHTML = entries.map(([key, item]) => {
         const sub = item.price * item.qty;
         total += sub;
         count += item.qty;
         return `
           <div class="bag-item">
             <div>
-              <strong>${name}</strong><br/>
-              <span style="color:#626262;">₹${item.price} each</span>
+              <strong>${item.name}</strong> (${item.size})<br/>
+              <span style="color:#626262;">₹${item.price} each${item.promo ? ` • ${item.promo}` : ''}</span>
             </div>
             <div class="qty-controls">
-              <button type="button" class="qty-btn" onclick="changeQty('${name}', -1)">-</button>
+              <button type="button" class="qty-btn" onclick="changeQty('${key}', -1)">-</button>
               <span>${item.qty}</span>
-              <button type="button" class="qty-btn" onclick="changeQty('${name}', 1)">+</button>
+              <button type="button" class="qty-btn" onclick="changeQty('${key}', 1)">+</button>
             </div>
           </div>
         `;
       }).join('');
 
       countEl.textContent = count;
-      totalEl.textContent = `₹${total.toLocaleString('en-IN')}`;
+      const formatted = `₹${total.toLocaleString('en-IN')}`;
+      totalEl.textContent = formatted;
+      checkoutTotalEl.textContent = formatted;
+    }
+
+    function showBagStep() {
+      document.getElementById('drawerTitle').textContent = 'Your Bag';
+      document.getElementById('bagStep1').style.display = 'block';
+      document.getElementById('bagStep2').style.display = 'none';
+    }
+
+    function showCheckoutStep() {
+      if (Object.keys(bag).length === 0) return;
+      document.getElementById('drawerTitle').textContent = 'Checkout & Payment';
+      document.getElementById('bagStep1').style.display = 'none';
+      document.getElementById('bagStep2').style.display = 'block';
     }
 
     function selectPay(mode) {
@@ -700,10 +1149,10 @@
       let total = 0;
       let lines = ['*New Order – Block Streets*', ''];
       lines.push('*Items:*');
-      Object.entries(bag).forEach(([itemName, item]) => {
+      Object.values(bag).forEach(item => {
         const sub = item.price * item.qty;
         total += sub;
-        lines.push(`- ${itemName} x${item.qty} (₹${sub})`);
+        lines.push(`- ${item.name} (${item.size}) x${item.qty} (₹${sub})${item.promo ? ` [Promo: ${item.promo}]` : ''}`);
       });
 
       lines.push('');
@@ -720,7 +1169,10 @@
       window.open(waUrl, '_blank');
     }
 
-    function openBag() { document.getElementById('bagOverlay').classList.add('open'); }
+    function openBag() {
+      showBagStep();
+      document.getElementById('bagOverlay').classList.add('open');
+    }
     function closeBag() { document.getElementById('bagOverlay').classList.remove('open'); }
 
     renderBag();
